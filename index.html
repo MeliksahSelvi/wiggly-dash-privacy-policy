@@ -4,16 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wiggly Dash — Privacy Policy &amp; Credits</title>
+  <meta name="description" content="Privacy policy and third-party credits of Wiggly Dash, a mobile game by Nazpavi Studios." />
+  <meta name="theme-color" content="#fff5e6" />
+  <link rel="icon" href="icon.jpg" type="image/jpeg" />
   <style>
     :root {
-      --bg: #f8f6f1;
+      --bg: #fff5e6;
       --card: #ffffff;
-      --ink: #1b2432;
-      --muted: #526074;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --border: #e4e7ec;
-      --radius: 14px;
+      --ink: #232227;
+      --muted: #5f5a55;
+      --accent: #a84600;
+      --orange: #ff7900;
+      --accent-soft: #fff9f0;
+      --border: #eee0cb;
+      --radius: 18px;
     }
 
     * {
@@ -42,6 +46,19 @@
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      border-radius: 15px;
+      flex: none;
     }
 
     .brand h1 {
@@ -78,7 +95,7 @@
     }
 
     .lang-switch button.active {
-      background: var(--accent);
+      background: var(--ink);
       color: #ffffff;
     }
 
@@ -117,16 +134,14 @@
 
     a {
       color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
     }
 
     .meta-box {
       background: var(--accent-soft);
-      border: 1px solid #dbeafe;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
       border-radius: 10px;
       padding: 14px 16px;
       font-size: 0.94rem;
@@ -137,12 +152,28 @@
       color: var(--ink);
     }
 
+    .summary {
+      margin-bottom: 18px;
+    }
+
+    .summary p {
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
     .hidden {
       display: none;
     }
 
+    footer img {
+      display: block;
+      width: 200px;
+      height: auto;
+      margin: 0 auto 12px;
+    }
+
     footer {
-      margin-top: 22px;
+      margin-top: 30px;
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
@@ -162,10 +193,13 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <h1>Wiggly Dash</h1>
-        <p id="subtitle">Privacy Policy &amp; Third-Party Credits</p>
+        <img src="icon.jpg" alt="" width="64" height="64" />
+        <div>
+          <h1>Wiggly Dash</h1>
+          <p id="subtitle">Privacy Policy &amp; Third-Party Credits</p>
+        </div>
       </div>
-      <div class="lang-switch" role="tablist" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language">
         <button id="btn-en" type="button" class="active" onclick="setLang('en')">English</button>
         <button id="btn-tr" type="button" onclick="setLang('tr')">Türkçe</button>
       </div>
@@ -176,15 +210,25 @@
       <section id="content-en">
         <div class="meta-box">
           <strong>Application:</strong> Wiggly Dash (<code>com.wigglydash</code>)<br />
-          <strong>Developer:</strong> Melikşah Selvi<br />
+          <strong>Developer:</strong> Nazpavi Studios (Melikşah Selvi)<br />
           <strong>Contact:</strong> <a href="mailto:meliksahselvi.engineer@gmail.com">meliksahselvi.engineer@gmail.com</a><br />
-          <strong>Last updated:</strong> December 22, 2026
+          <strong>Last updated:</strong> December 23, 2026
         </div>
 
         <p>
           This Privacy Policy explains how <strong>Wiggly Dash</strong> ("the App"), developed by
-          <strong>Melikşah Selvi</strong>, handles information when you play the game on iOS or Android.
+          <strong>Nazpavi Studios</strong> (run by Melikşah Selvi; "we"), handles information when you play the
+          game on iOS or Android.
         </p>
+
+        <div class="summary">
+          <p>In short</p>
+          <ul>
+            <li>No account. We never ask for your name or email to play.</li>
+            <li>Your progress is saved on your device. World records are sent to us as numbers only.</li>
+            <li>Ads, analytics, crash reports, and purchases run on services from Google, Apple, and RevenueCat, which process some technical data.</li>
+          </ul>
+        </div>
 
         <h2>1. Information We Collect Directly</h2>
         <p>
@@ -197,9 +241,10 @@
             quest progress, and personal high scores are stored locally on your device.
           </li>
           <li>
-            <strong>Global high scores (Cloud Firestore):</strong> When a run sets a new world record for a
-            theme, the App sends only anonymous numeric values (score/distance, run duration in seconds, and
-            server timestamp) to Firebase Cloud Firestore. No player name or personal identifier is stored.
+            <strong>Global high scores (Cloud Firestore):</strong> When you set a new world record for a
+            theme, the App sends only numeric values (distance or near-miss points, run duration in seconds,
+            and server timestamp) to Firebase Cloud Firestore. No player name or personal identifier is stored
+            with the record, so it cannot be linked back to you.
           </li>
         </ul>
 
@@ -250,7 +295,13 @@
           </li>
           <li>
             <strong>Local data deletion:</strong> Uninstalling the App removes all locally stored progress
-            and preferences from your device.
+            and preferences from your device. If your device's own backup (Google or iCloud) is turned on, it
+            may keep a copy that you can manage in your device settings.
+          </li>
+          <li>
+            <strong>How long data is kept:</strong> World record values stay until a higher record replaces
+            them. Data processed by Google, Apple, and RevenueCat is kept as described in their own policies
+            (section 3).
           </li>
           <li>
             <strong>Privacy requests:</strong> Under applicable privacy laws (such as GDPR, KVKK, or CCPA),
@@ -315,16 +366,25 @@
       <section id="content-tr" class="hidden">
         <div class="meta-box">
           <strong>Uygulama:</strong> Wiggly Dash (<code>com.wigglydash</code>)<br />
-          <strong>Geliştirici:</strong> Melikşah Selvi<br />
+          <strong>Geliştirici:</strong> Nazpavi Studios (Melikşah Selvi)<br />
           <strong>İletişim:</strong> <a href="mailto:meliksahselvi.engineer@gmail.com">meliksahselvi.engineer@gmail.com</a><br />
-          <strong>Son güncelleme:</strong> 22 Aralık 2026
+          <strong>Son güncelleme:</strong> 23 Aralık 2026
         </div>
 
         <p>
-          Bu Gizlilik Politikası, <strong>Melikşah Selvi</strong> tarafından geliştirilen
+          Bu Gizlilik Politikası, <strong>Nazpavi Studios</strong> (Melikşah Selvi; "biz") tarafından geliştirilen
           <strong>Wiggly Dash</strong> ("Uygulama") oyununu iOS veya Android cihazınızda oynadığınızda
           verilerin nasıl işlendiğini açıklar.
         </p>
+
+        <div class="summary">
+          <p>Kısaca</p>
+          <ul>
+            <li>Hesap yok. Oynamak için adınızı veya e-postanızı istemeyiz.</li>
+            <li>İlerlemeniz cihazınızda saklanır. Dünya rekorları bize yalnızca sayı olarak gelir.</li>
+            <li>Reklam, analitik, çökme raporu ve satın almalar Google, Apple ve RevenueCat hizmetleriyle çalışır; bu hizmetler bazı teknik verileri işler.</li>
+          </ul>
+        </div>
 
         <h2>1. Doğrudan Topladığımız Bilgiler</h2>
         <p>
@@ -338,10 +398,10 @@
             günlük görev ilerlemeniz ve kişisel rekorlarınız yalnızca cihazınızda yerel olarak saklanır.
           </li>
           <li>
-            <strong>Dünya rekorları (Cloud Firestore):</strong> Bir koşuda tema için yeni dünya rekoru
-            kırıldığında Firebase Cloud Firestore'a yalnızca anonim sayısal değerler (puan/mesafe, koşu
-            süresi saniyesi ve sunucu zaman damgası) gönderilir. Oyuncu adı veya kişisel kimlik bilgisi
-            saklanmaz.
+            <strong>Dünya rekorları (Cloud Firestore):</strong> Bir temada yeni dünya rekoru
+            kırdığınızda Firebase Cloud Firestore'a yalnızca sayısal değerler (mesafe veya kıl payı puanı,
+            saniye olarak koşu süresi ve sunucu zaman damgası) gönderilir. Rekorla birlikte oyuncu adı veya
+            kişisel kimlik bilgisi saklanmaz; bu yüzden rekor sizinle ilişkilendirilemez.
           </li>
         </ul>
 
@@ -363,7 +423,7 @@
           </li>
           <li>
             <strong>Firebase Analytics ve Firebase Crashlytics (Google):</strong> Oyun dengesini anlamak
-            (koşu süresi, engel sonuçları, kıl payı sayıları, reklam/mağaza akışı gibi anonim olaylar) ile
+            (koşu süresi, engel sonuçları, kıl payı sayıları, reklam/mağaza akışı gibi oyun olayları) ile
             çökme ve performans sorunlarını tespit etmek için kullanılır.
           </li>
           <li>
@@ -394,7 +454,13 @@
           </li>
           <li>
             <strong>Yerel verilerin silinmesi:</strong> Uygulamayı cihazınızdan kaldırdığınızda cihazda
-            saklanan tüm ilerleme ve ayarlar silinir.
+            saklanan tüm ilerleme ve ayarlar silinir. Cihazınızın kendi yedeklemesi (Google veya iCloud) açıksa
+            bir kopya orada kalabilir; bunu cihaz ayarlarınızdan yönetebilirsiniz.
+          </li>
+          <li>
+            <strong>Verilerin saklanma süresi:</strong> Dünya rekoru değerleri, daha yüksek bir rekor yerini
+            alana kadar saklanır. Google, Apple ve RevenueCat'in işlediği veriler kendi politikalarında
+            belirtilen süre boyunca saklanır (3. bölüm).
           </li>
           <li>
             <strong>Gizlilik talepleri:</strong> KVKK, GDPR veya geçerli diğer veri koruma mevzuatı
@@ -456,7 +522,8 @@
     </main>
 
     <footer>
-      &copy; 2026 Melikşah Selvi &middot; Wiggly Dash
+      <img src="nazpavi-studios.svg" alt="Nazpavi Studios" width="200" height="49" />
+      &copy; 2026 Nazpavi Studios (Melikşah Selvi) &middot; Wiggly Dash
     </footer>
   </div>
 
@@ -466,8 +533,14 @@
       document.documentElement.lang = isTr ? 'tr' : 'en';
       document.getElementById('content-en').classList.toggle('hidden', isTr);
       document.getElementById('content-tr').classList.toggle('hidden', !isTr);
-      document.getElementById('btn-en').classList.toggle('active', !isTr);
-      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      ['en', 'tr'].forEach(function (code) {
+        var button = document.getElementById('btn-' + code);
+        button.classList.toggle('active', code === lang);
+        button.setAttribute('aria-pressed', code === lang);
+      });
+      document.title = isTr
+        ? 'Wiggly Dash — Gizlilik Politikası ve Künye'
+        : 'Wiggly Dash — Privacy Policy & Credits';
       document.getElementById('subtitle').textContent = isTr
         ? 'Gizlilik Politikası ve Üçüncü Taraf Künyesi'
         : 'Privacy Policy & Third-Party Credits';
@@ -479,8 +552,8 @@
         setLang('tr');
       } else if (hash === '#en') {
         setLang('en');
-      } else if ((navigator.language || '').toLowerCase().startsWith('tr')) {
-        setLang('tr');
+      } else {
+        setLang((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
       }
     })();
   </script>
