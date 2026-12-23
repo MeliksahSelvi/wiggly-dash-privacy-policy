@@ -523,6 +523,7 @@
 
     <footer>
       <img src="nazpavi-studios.svg" alt="Nazpavi Studios" width="200" height="49" />
+      <a id="support-link" href="support/#en">Support</a><br />
       &copy; 2026 Nazpavi Studios (Melikşah Selvi) &middot; Wiggly Dash
     </footer>
   </div>
@@ -541,6 +542,9 @@
       document.title = isTr
         ? 'Wiggly Dash — Gizlilik Politikası ve Künye'
         : 'Wiggly Dash — Privacy Policy & Credits';
+      var support = document.getElementById('support-link');
+      support.textContent = isTr ? 'Destek' : 'Support';
+      support.href = 'support/#' + lang;
       document.getElementById('subtitle').textContent = isTr
         ? 'Gizlilik Politikası ve Üçüncü Taraf Künyesi'
         : 'Privacy Policy & Third-Party Credits';
